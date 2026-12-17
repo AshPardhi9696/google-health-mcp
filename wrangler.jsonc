@@ -1,0 +1,31 @@
+/**
+ * Wrangler configuration: https://developers.cloudflare.com/workers/wrangler/configuration/
+ * Secrets (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, COOKIE_ENCRYPTION_KEY, EMAIL_ALLOWLIST)
+ * are NOT stored here: use .dev.vars locally and `wrangler secret put` for deploys.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "google-health-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    // URL MCP clients connect to; tokens are bound to it.
+    // Set this to the deployed URL; .dev.vars overrides it to localhost for wrangler dev.
+    "MCP_RESOURCE": "https://google-health-mcp.aaishwaryapardhi.workers.dev/mcp"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "b745af3a6db041f7ad98d3189000256c"
+    }
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+  "dev": {
+    "port": 8788
+  }
+}
